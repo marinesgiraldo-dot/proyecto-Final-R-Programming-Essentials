@@ -16,17 +16,14 @@
 ### GRADED CHALLENGE 1 ###
 # Import and prepare data
 # Store in: customer_data, loyalty_data
-library(dplyr)
 # Recall that read.csv(file_name) is the function to import csv files into our programming environment.
 
-setwd("C:/Users/marin/Documents/cursos 2026/R course/Proyecto final")
+# Select the working directory with your own path
+setwd("Your Path")
 getwd()#for checking the current working directory
+
 # Import data files
 customer_data <- read.csv("customer_data.csv")
-
-customer_data <- customer_data %>%
-  mutate(CustomerID = if_else(CustomerID == 1 & Age == 34, 65L, CustomerID))
-
 loyalty_data <- read.csv("loyalty_data.txt")
 
 # Print Customer Data
@@ -65,11 +62,12 @@ if(length(missing_customers) > 0){
 customer_data$Purchase.Date <- as.Date(customer_data$Purchase.Date)
 class(customer_data$Purchase.Date)
 
+# Database customer_data correction to include customer_ID 65 from error data for customer_ID 1 without modify original database
+customer_data <- customer_data %>%
+  mutate(CustomerID = if_else(CustomerID == 1 & Age == 34, 65L, CustomerID))
 customer_data <- customer_data %>% arrange(CustomerID)
 print(customer_data)
 
-productos_unicos <- sort(unique(na.omit(customer_data$Product)))
-print(productos_unicos)
 # ================================================
 # Graded Challenge 2: Customer Analysis
 # (40 points)
@@ -79,8 +77,8 @@ library(dplyr)
 # TODO: Filter and Select Customer Data
 # Requirements:
 # Filter and Select Customer data:
+
 # - Filter Customer Data for Age > 30. Store in variable Above_30
-# - Select for Female customers who bought Smoothies in df_filtered
 Above_30 <- customer_data %>% filter(Age > 30)
 print(Above_30)
 
